@@ -13,7 +13,7 @@
 
 ## About
 
-I'm a Python developer: I work as a back end developer at FlameVerse AI, a career-guidance platform, and I run Hutsix as my own commercial product. My work is mostly backend services and automation: FastAPI and SQLAlchemy services, asyncio workers, pytest suites, and the occasional PySide6 desktop app. On Hutsix I wrote the core and the UI myself and used AI assistance for much of the rest; in Conductor, feedstream and my other repositories I specified the architecture and AI wrote most of the implementation, which I review, test and operate. I'm early in my career and don't claim senior-level experience — everything below is something I can walk through in an interview.
+I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windows automation app; I worked as a back end developer at FlameVerse AI, a career-guidance platform, until November 2026. My work is mostly backend services and automation: FastAPI and SQLAlchemy services, asyncio workers and pytest suites, plus a PySide6 desktop app that also uses PyTorch and OpenCV. On Hutsix I wrote the core and the UI myself and used AI assistance for much of the rest; in Conductor, feedstream and my other repositories I specified the architecture and AI wrote most of the implementation, which I review, test and operate. I'm early in my career and don't claim senior-level experience — everything here is something I can walk through in an interview — and I'm open to freelance and contract work, remote only.
 
 ---
 
@@ -21,7 +21,7 @@ I'm a Python developer: I work as a back end developer at FlameVerse AI, a caree
 
 ### Hutsix
 
-A Windows desktop automation app written in Python with PySide6, sold commercially since 2026 and currently at 26 releases. I wrote its core and its UI myself, with AI assistance for much of the remaining code; profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI image triggers) to recorded keyboard and mouse actions, with cooldowns and a focus guard. Source is private — see the [showcase and MSI downloads](https://github.com/Archangel-77/hutsix-public) or the [storefront](https://panpanageas.gumroad.com/l/rrstan).
+A Windows desktop automation app written in Python with PySide6, sold commercially since 2026 and currently at 26 releases. I wrote its core and its UI myself, with AI assistance for much of the remaining code; profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI image triggers) to recorded keyboard and mouse actions, with cooldowns and a focus guard. The studio site is [gethutsix.com](https://gethutsix.com/); source is private — see the [showcase and MSI downloads](https://github.com/Archangel-77/hutsix-public) or the [storefront](https://panpanageas.gumroad.com/l/rrstan).
 
 Everything else below follows one pattern: I specify the architecture and behaviour, AI writes most of the code, and I review, test and run it.
 
@@ -99,19 +99,19 @@ flowchart LR
 
 | Solid | Working knowledge | Learning |
 | :---- | :---------------- | :------- |
-| Python | asyncio | PyTorch |
-| FastAPI | Alembic | Prometheus |
-| SQLAlchemy | Redis | TypeScript |
+| Python | asyncio | Prometheus |
+| FastAPI | Alembic | TypeScript |
+| SQLAlchemy | Redis | |
 | PostgreSQL | Docker | |
 | pytest | GitHub Actions | |
 | PySide6 | OpenCV | |
-| Git | | |
+| Git | PyTorch | |
 
 ---
 
 ## Education
 
-**B.Sc. Computer Science** — Hellenic Open University, in progress (October 2022 – expected June 2028).
+**Computer Science** — Hellenic Open University.
 
 ---
 
@@ -119,4 +119,4 @@ flowchart LR
 
 **Open to freelance and contract roles — remote only.**
 
-[panpanageas@gmail.com](mailto:panpanageas@gmail.com) · [LinkedIn](https://www.linkedin.com/in/panagiotis-panageas-017ba1213) · [CV](https://archangel-77.github.io/Archangel-77/cv/)
+[panpanageas@gmail.com](mailto:panpanageas@gmail.com) · [LinkedIn](https://www.linkedin.com/in/panagiotis-panageas-017ba1213) · [CV](https://archangel-77.github.io/Archangel-77/cv/) · [gethutsix.com](https://gethutsix.com/)

@@ -63,7 +63,7 @@ something changes — a release, a new project, a finished contract — update b
 in the same sitting. The numbers on this CV are deliberately limited to ones a
 reader can verify:
 
-- `feedstream.fly.dev` returns 200
+- `feedstream-wnoj.onrender.com/healthz` returns 200 (the free instance may need a minute to wake)
 - `conductor-task-queue` is on PyPI at the stated version
 - the release count is visible on the Hutsix releases page
 - the ADR count is visible in `feedstream/docs/adr/`

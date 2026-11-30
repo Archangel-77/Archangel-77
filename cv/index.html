@@ -16,11 +16,13 @@
   "@type": "Person",
   "name": "Panagiotis Panageas",
   "jobTitle": "Python Developer",
+  "url": "https://gethutsix.com/",
   "email": "mailto:panpanageas@gmail.com",
   "telephone": "+306972107200",
   "description": "Python developer focused on backend services and automation.",
   "address": {
     "@type": "PostalAddress",
+    "addressLocality": "Kardamyli",
     "addressRegion": "Messinia",
     "addressCountry": "GR"
   },
@@ -31,7 +33,7 @@
   ],
   "knowsAbout": [
     "Python", "asyncio", "FastAPI", "SQLAlchemy", "PostgreSQL", "Redis",
-    "pytest", "Alembic", "Docker", "GitHub Actions", "OpenCV", "PySide6"
+    "pytest", "Alembic", "Docker", "GitHub Actions", "OpenCV", "PySide6", "PyTorch"
   ],
   "knowsLanguage": [
     { "@type": "Language", "name": "Greek", "alternateName": "el" },
@@ -331,7 +333,8 @@
       <span><a href="tel:+306972107200">+30 697 210 7200</a></span>
       <span><a href="https://github.com/Archangel-77">github.com/Archangel-77</a></span>
       <span><a href="https://www.linkedin.com/in/panagiotis-panageas-017ba1213">LinkedIn</a></span>
-      <span>Messinia, Greece · Remote only</span>
+      <span><a href="https://gethutsix.com/">gethutsix.com</a></span>
+      <span>Kardamyli, Messinia, Greece · Remote only</span>
       <span>Languages: Greek (native), English (professional)</span>
     </p>
   </header>
@@ -347,7 +350,7 @@
     </div>
     <div>
       <dt>Design record</dt>
-      <dd><a href="https://github.com/Archangel-77/feedstream/tree/main/docs/adr">5 architecture ADRs</a></dd>
+      <dd><a href="https://github.com/Archangel-77/feedstream/tree/main/docs/adr">6 architecture ADRs</a></dd>
     </div>
     <div>
       <dt>Source</dt>
@@ -373,7 +376,7 @@
     <article class="entry">
       <div class="entry-head">
         <div class="entry-title">FlameVerse AI — Back End Developer</div>
-        <div class="entry-meta">June 2026 – present · remote</div>
+        <div class="entry-meta">June 2026 – November 2026 · remote</div>
       </div>
       <p class="entry-sub">Career-guidance platform that maps emerging roles and career paths using AI analysis.</p>
       <ul>
@@ -383,26 +386,29 @@
 
     <article class="entry">
       <div class="entry-head">
-        <div class="entry-title">Hutsix — Windows desktop automation app</div>
+        <div class="entry-title">Hutsix — Founder &amp; Developer</div>
         <div class="entry-meta">2022 – present · sold commercially since 2026 · 26 releases</div>
       </div>
-      <p class="entry-sub">Python and PySide6. I wrote the core and the UI myself, with AI assistance for much of the remaining code.</p>
+      <p class="entry-sub">Windows desktop automation app written in Python with PySide6. I wrote the core and the UI myself, with AI assistance for much of the remaining code.</p>
       <ul>
         <li>Profiles bind triggers — hotkeys, pixel colour, OpenCV template matching, OCR text and AI image triggers — to
             recorded keyboard and mouse actions, with per-binding cooldowns and a focus guard.</li>
+        <li>Includes YOLOX-based dataset and training tooling for custom detectors, with CUDA acceleration for supported
+            vision workloads.</li>
         <li>Ships as an MSI with license activation; the public repository hosts the download and the release manifest, and
             the product is sold through a storefront.</li>
         <li>Per-binding diagnostics record why a trigger did or did not fire.</li>
       </ul>
-      <p class="stack"><b>Stack</b> &nbsp;Python · PySide6 · OpenCV · OCR · MSI packaging · license activation</p>
+      <p class="stack"><b>Stack</b> &nbsp;Python · PySide6 · OpenCV · PyTorch · YOLOX · CUDA · OCR · MSI packaging · license activation</p>
+      <p class="stack"><b>Site</b> &nbsp;<a href="https://gethutsix.com/">gethutsix.com</a></p>
     </article>
 
     <article class="entry">
       <div class="entry-head">
-        <div class="entry-title">Conductor — PostgreSQL-backed async task queue</div>
+        <div class="entry-title">Conductor — async task queue on your existing database</div>
         <div class="entry-meta">2026 · open source · PyPI</div>
       </div>
-      <p class="entry-sub">Async task queue for Python that uses PostgreSQL instead of Redis or a message broker.</p>
+      <p class="entry-sub">Async task queue for Python that uses PostgreSQL, MySQL/MariaDB or SQLite instead of Redis or a message broker.</p>
       <ul>
         <li>Workers claim a task and mark it processing in the same statement with <code>FOR UPDATE SKIP LOCKED</code>, so
             two workers cannot take the same row.</li>
@@ -447,8 +453,8 @@
     <h2>Skills</h2>
     <dl class="skills">
       <div class="skill"><dt>Solid</dt><dd>Python, FastAPI, SQLAlchemy, PostgreSQL, pytest, PySide6, Git</dd></div>
-      <div class="skill"><dt>Working knowledge</dt><dd>asyncio, Alembic, Redis, Docker, GitHub Actions, OpenCV</dd></div>
-      <div class="skill"><dt>Learning</dt><dd>PyTorch, Prometheus, TypeScript</dd></div>
+      <div class="skill"><dt>Working knowledge</dt><dd>asyncio, Alembic, Redis, Docker, GitHub Actions, OpenCV, PyTorch</dd></div>
+      <div class="skill"><dt>Learning</dt><dd>Prometheus, TypeScript</dd></div>
       <div class="skill"><dt>Spoken languages</dt><dd>Greek (native), English (professional)</dd></div>
     </dl>
   </section>
@@ -457,7 +463,7 @@
     <h2>Repositories</h2>
     <dl class="skills">
       <div class="skill"><dt>Public</dt><dd>hutsix-public, conductor, feedstream, agent-pr-firewall, task-manager-api, event-driven-task-engine, ollama-vscode-agent, django-digital-products, Project_33-Tennis-Club-Ranking, for-hire, appforge-releases, project_x_public, tradeproof-legal</dd></div>
-      <div class="skill"><dt>Private</dt><dd>hutsix, appforge, tradeproof, glaucometrics, listing-copilot, promo-hutsix, project_x, RenewalRadar, replykit</dd></div>
+      <div class="skill"><dt>Private</dt><dd>hutsix, hutsix-software, appforge, tradeproof, glaucometrics, listing-copilot, promo-hutsix, project_x, RenewalRadar, replykit</dd></div>
     </dl>
     <p class="stack">All repositories: <a href="https://github.com/Archangel-77?tab=repositories">github.com/Archangel-77</a></p>
   </section>
@@ -465,13 +471,13 @@
   <section>
     <h2>Education</h2>
     <ul class="compact">
-      <li><b>B.Sc. Computer Science</b> — Hellenic Open University, in progress (October 2022 – expected June 2028)</li>
+      <li><b>Computer Science</b> — Hellenic Open University</li>
     </ul>
   </section>
 
   <footer>
     <span>Panagiotis Panageas · Python Developer</span>
-    <span>Last updated 19 November 2026 · <a href="https://github.com/Archangel-77">github.com/Archangel-77</a></span>
+    <span>Last updated 30 November 2026 · <a href="https://github.com/Archangel-77">github.com/Archangel-77</a></span>
   </footer>
 
 </main>

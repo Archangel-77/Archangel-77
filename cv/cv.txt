@@ -1,11 +1,13 @@
 PANAGIOTIS PANAGEAS
 Python Developer - Backend and Automation
-Messinia, Greece | Remote only
+Kardamyli, Messinia, Greece | Remote only
 
 Email:     panpanageas@gmail.com
 Phone:     +30 697 210 7200
 GitHub:    https://github.com/Archangel-77
 LinkedIn:  https://www.linkedin.com/in/panagiotis-panageas-017ba1213
+CV:        https://archangel-77.github.io/Archangel-77/cv/
+Web:       https://gethutsix.com/
 Languages: Greek (native), English (professional)
 
 --------------------------------------------------------------------------------
@@ -25,22 +27,25 @@ EXPERIENCE
 --------------------------------------------------------------------------------
 
 FLAMEVERSE AI - BACK END DEVELOPER
-June 2026 - present | remote
+June 2026 - November 2026 | remote
 
 Career-guidance platform that maps emerging roles and career paths using AI analysis.
 
 - Part of the rebuild of the platform's backend and the migration of its front end to
   React.
 
-INDEPENDENT SOFTWARE DEVELOPER - HUTSIX
+FOUNDER & DEVELOPER - HUTSIX
 2022 - present | sold commercially since 2026, 26 releases
 
 Windows desktop automation app written in Python with PySide6. I wrote its core and its
 UI myself, with AI assistance for much of the remaining code.
+Studio site: https://gethutsix.com/
 
 - Profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI
   image triggers) to recorded keyboard and mouse actions, with per-binding cooldowns and
   a focus guard.
+- Includes YOLOX-based dataset and training tooling for custom detectors, with CUDA
+  acceleration for supported vision workloads.
 - Ships as an MSI with license activation; the public repository hosts the download and
   the release manifest, and the product is sold through a storefront.
 - Per-binding diagnostics record why a trigger did or did not fire.
@@ -53,7 +58,8 @@ CONDUCTOR - ASYNC TASK QUEUE FOR PYTHON
 2026 | open source | PyPI: conductor-task-queue
 https://github.com/Archangel-77/conductor
 
-PostgreSQL-backed task queue for Python services that do not want to run a broker.
+Async task queue for Python that uses your existing database instead of Redis or a
+message broker; runs on PostgreSQL, MySQL/MariaDB or SQLite.
 
 - Workers claim a task and mark it processing in the same statement with
   FOR UPDATE SKIP LOCKED, so two workers cannot take the same row.
@@ -91,16 +97,15 @@ SKILLS
 --------------------------------------------------------------------------------
 
 Solid:             Python, FastAPI, SQLAlchemy, PostgreSQL, pytest, PySide6, Git
-Working knowledge: asyncio, Alembic, Redis, Docker, GitHub Actions, OpenCV
-Learning:          PyTorch, Prometheus, TypeScript
+Working knowledge: asyncio, Alembic, Redis, Docker, GitHub Actions, OpenCV, PyTorch
+Learning:          Prometheus, TypeScript
 Spoken languages:  Greek (native), English (professional)
 
 --------------------------------------------------------------------------------
 EDUCATION
 --------------------------------------------------------------------------------
 
-B.Sc. Computer Science - Hellenic Open University, in progress (October 2022 - expected
-June 2028)
+Computer Science - Hellenic Open University
 
 --------------------------------------------------------------------------------
 REPOSITORIES - github.com/Archangel-77
@@ -111,8 +116,8 @@ Public:  hutsix-public, conductor, feedstream, agent-pr-firewall, task-manager-a
          Project_33-Tennis-Club-Ranking, for-hire, appforge-releases,
          project_x_public, tradeproof-legal
 
-Private: hutsix, appforge, tradeproof, glaucometrics, listing-copilot, promo-hutsix,
-         project_x, RenewalRadar, replykit
+Private: hutsix, hutsix-software, appforge, tradeproof, glaucometrics, listing-copilot,
+         promo-hutsix, project_x, RenewalRadar, replykit
 
 --------------------------------------------------------------------------------
-Last updated 19 November 2026
+Last updated 30 November 2026
