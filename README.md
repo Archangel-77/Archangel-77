@@ -115,6 +115,12 @@ flowchart LR
 
 ---
 
+## Training
+
+**Google Bootcamp 2022–23** — e-codeorama, a team project to build a visual Python coding app for children.
+
+---
+
 ## Contact
 
 **Open to freelance and contract roles — remote only.**

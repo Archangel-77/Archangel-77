@@ -108,6 +108,13 @@ EDUCATION
 Computer Science - Hellenic Open University
 
 --------------------------------------------------------------------------------
+TRAINING
+--------------------------------------------------------------------------------
+
+Google Bootcamp 2022-23 - e-codeorama
+Team project to build a visual Python coding app for children.
+
+--------------------------------------------------------------------------------
 REPOSITORIES - github.com/Archangel-77
 --------------------------------------------------------------------------------
 
