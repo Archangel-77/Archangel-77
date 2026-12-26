@@ -13,7 +13,7 @@
 
 ## About
 
-I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windows automation app; I worked as a back end developer at FlameVerse AI, a career-guidance platform, until November 2026. My work is mostly backend services and automation: FastAPI and SQLAlchemy services, asyncio workers and pytest suites, plus a PySide6 desktop app that also uses PyTorch and OpenCV. On Hutsix I wrote the core and the UI myself and used AI assistance for much of the rest; in Conductor, feedstream and my other repositories I specified the architecture and AI wrote most of the implementation, which I review, test and operate. I'm early in my career and don't claim senior-level experience — everything here is something I can walk through in an interview — and I'm open to freelance and contract work, remote only.
+I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windows automation app; I worked as a back end developer at FlameVerse AI, a career-guidance platform, until November 2026. My work is mostly backend services and automation: FastAPI and SQLAlchemy services, asyncio workers, pytest suites, and desktop apps in PySide6 and Tkinter. On Hutsix I wrote the core and the UI myself and used AI assistance for much of the rest; in Conductor, feedstream, my TypeScript GitHub App and my other repositories I specified the architecture and AI wrote most of the implementation, which I review, test and operate. I'm early in my career and don't claim senior-level experience — everything here is something I can walk through in an interview — and I'm open to freelance and contract work, remote only.
 
 ---
 
@@ -21,13 +21,22 @@ I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windo
 
 ### Hutsix
 
-A Windows desktop automation app written in Python with PySide6, sold commercially since 2026 and currently at 26 releases. I wrote its core and its UI myself, with AI assistance for much of the remaining code; profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI image triggers) to recorded keyboard and mouse actions, with cooldowns and a focus guard. The studio site is [gethutsix.com](https://gethutsix.com/); source is private — see the [showcase and MSI downloads](https://github.com/Archangel-77/hutsix-public) or the [storefront](https://panpanageas.gumroad.com/l/rrstan).
+A Windows desktop automation app written in Python with PySide6, sold commercially since 2026 and now at 28 releases (latest v5.0.0, December 2026). I wrote its core and its UI myself, with AI assistance for much of the remaining code; profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI image triggers) to recorded keyboard and mouse actions, with cooldowns and a focus guard. The studio site is [gethutsix.com](https://gethutsix.com/); source is private — see the [showcase and MSI downloads](https://github.com/Archangel-77/hutsix-public) or the [storefront](https://panpanageas.gumroad.com/l/rrstan).
 
-Everything else below follows one pattern: I specify the architecture and behaviour, AI writes most of the code, and I review, test and run it.
+```mermaid
+flowchart LR
+    P[profile] --> W[watchdog workers]
+    W --> T{trigger match?}
+    T -->|no| D[diagnostics]
+    T -->|yes| C{cooldown and focus guard}
+    C -->|blocked| D
+    C -->|allowed| A[action executor]
+    A --> D
+```
 
 ### Conductor
 
-An async task queue for Python that uses PostgreSQL instead of Redis or a broker, published on PyPI as [`conductor-task-queue`](https://pypi.org/project/conductor-task-queue/). Workers claim a task and mark it processing in the same statement, so two workers cannot take the same row. Retries default to exponential backoff, exhausted tasks go to a dead-letter queue, and recurring tasks, priority routes and per-task-type circuit breakers are built in. About 11,600 lines of Python with roughly as much test code: [Archangel-77/conductor](https://github.com/Archangel-77/conductor).
+An async task queue for Python that runs on PostgreSQL, MySQL/MariaDB or SQLite instead of Redis or a broker, published on PyPI as [`conductor-task-queue`](https://pypi.org/project/conductor-task-queue/) (v0.4.0). Workers claim a task and mark it processing in the same statement with `FOR UPDATE SKIP LOCKED`, so two workers cannot take the same row. Retries default to exponential backoff, exhausted tasks go to a dead-letter queue, and recurring tasks, priority routes, per-task-type circuit breakers, gRPC and HTTP APIs and a React dashboard are included. About 12,000 lines of Python with about the same amount of test code: [Archangel-77/conductor](https://github.com/Archangel-77/conductor).
 
 ```mermaid
 flowchart LR
@@ -42,7 +51,7 @@ flowchart LR
 
 ### feedstream
 
-A Python service that ingests live AIS ship positions over a WebSocket and serves them through FastAPI. Writes are deduplicated on an MMSI / message-type / timestamp key, so a replay inserts nothing; the upstream connection retries with random exponential backoff behind a circuit breaker, and Redis caches query results.
+A Python service that ingests live AIS ship positions over a WebSocket and serves them through FastAPI. Writes are deduplicated on an MMSI / message-type / timestamp key with `ON CONFLICT DO NOTHING`, so a replay inserts nothing; the upstream connection retries with random exponential backoff behind a circuit breaker, and Redis caches query results. Prometheus metrics, Grafana dashboards, rate limiting, a retention job and six architecture ADRs are part of the repository; it runs on Docker Compose and is live at [feedstream-wnoj.onrender.com](https://feedstream-wnoj.onrender.com/healthz).
 
 ```mermaid
 flowchart LR
@@ -56,6 +65,17 @@ flowchart LR
 
 [Archangel-77/feedstream](https://github.com/Archangel-77/feedstream)
 
+### agent-pr-firewall
+
+A GitHub App written in TypeScript that receives `pull_request` webhooks, verifies the `x-hub-signature-256` signature and evaluates six policies: draft status, issue reference, protected paths, secret patterns, PR size and description length. It publishes a check run and upserts a single managed PR comment; if file inspection fails, the decision is `block`. Vitest tests and a Docker setup are included: [Archangel-77/agent-pr-firewall](https://github.com/Archangel-77/agent-pr-firewall).
+
+```mermaid
+flowchart LR
+    A[GitHub pull_request webhook] -->|"x-hub-signature-256"| B[webhook handler]
+    B --> C[policy engine]
+    C -->|pass / warn / block| D[check run + managed PR comment]
+```
+
 ---
 
 ## All repositories
@@ -66,12 +86,12 @@ flowchart LR
 | :--------- | :--------- |
 | [Archangel-77](https://github.com/Archangel-77/Archangel-77) | This profile and the published CV |
 | [hutsix-public](https://github.com/Archangel-77/hutsix-public) | Hutsix showcase, MSI downloads and release manifest |
-| [conductor](https://github.com/Archangel-77/conductor) | The task queue above, on PyPI |
-| [feedstream](https://github.com/Archangel-77/feedstream) | The AIS ingestion service above |
-| [agent-pr-firewall](https://github.com/Archangel-77/agent-pr-firewall) | GitHub App that verifies webhook signatures, checks pull requests against policies and publishes a check run |
+| [conductor](https://github.com/Archangel-77/conductor) | Async task queue on PostgreSQL, MySQL/MariaDB or SQLite; on PyPI |
+| [feedstream](https://github.com/Archangel-77/feedstream) | Live AIS ingestion and query service with Postgres, Redis, Prometheus and Grafana |
+| [agent-pr-firewall](https://github.com/Archangel-77/agent-pr-firewall) | GitHub App that verifies webhook signatures, checks pull requests against policies and publishes a check run (TypeScript) |
 | [task-manager-api](https://github.com/Archangel-77/task-manager-api) | FastAPI service with JWT auth, Alembic migrations and `owner_id` scoping; pytest covers auth and CRUD |
 | [event-driven-task-engine](https://github.com/Archangel-77/event-driven-task-engine) | Thread-based worker engine with priority scheduling and graceful shutdown |
-| [ollama-vscode-agent](https://github.com/Archangel-77/ollama-vscode-agent) | VS Code extension for local Ollama models: chat, context, reviewed edits |
+| [ollama-vscode-agent](https://github.com/Archangel-77/ollama-vscode-agent) | VS Code extension for local Ollama models: chat, context, reviewed edits and approved terminal commands |
 | [django-digital-products](https://github.com/Archangel-77/django-digital-products) | Early Django storefront experiment, unfinished |
 | [Project_33-Tennis-Club-Ranking](https://github.com/Archangel-77/Project_33-Tennis-Club-Ranking) | Fork of a team project — a tennis ladder app |
 | [for-hire](https://github.com/Archangel-77/for-hire) | Landing page, unused |
@@ -84,13 +104,14 @@ flowchart LR
 | Repository | What it is |
 | :--------- | :--------- |
 | hutsix | Source of the commercial automation app above |
-| appforge | Builds a small app from a plain-English description: a cloud model plans, a local model implements, then a verify-and-repair loop |
+| hutsix-software | Software-services studio site, business plan and prospective-client pipeline |
+| appforge | Windows app builder: a cloud model plans, a local GPU model implements, then a verify-and-repair loop |
 | tradeproof | Android app that turns photographed receipts into invoice PDFs |
 | glaucometrics | Clinician-in-the-loop glaucoma record keeping and decision support |
-| listing-copilot | Real-estate SaaS built on Next.js |
-| promo-hutsix | Outreach pipeline for Hutsix: finds streamers, drafts one email each, sends only after approval |
+| listing-copilot | Next.js real-estate SaaS scaffold with AI listing copy, buyer inbox and Stripe billing |
+| promo-hutsix | Twitch outreach pipeline: collects, qualifies, drafts and records outreach; sends only after approval |
 | project_x | Dataset generation and YOLOX training platform |
-| RenewalRadar | Early scaffolding for a renewal-risk product, not built past that |
+| RenewalRadar | Early Next.js scaffold for a renewal-risk product |
 | replykit | Chrome extension for reusable snippets |
 
 ---
@@ -99,13 +120,17 @@ flowchart LR
 
 | Solid | Working knowledge | Learning |
 | :---- | :---------------- | :------- |
-| Python | asyncio | Prometheus |
-| FastAPI | Alembic | TypeScript |
+| Python | asyncio | Kotlin |
+| FastAPI | Alembic | Next.js |
 | SQLAlchemy | Redis | |
 | PostgreSQL | Docker | |
 | pytest | GitHub Actions | |
 | PySide6 | OpenCV | |
 | Git | PyTorch | |
+| | TypeScript | |
+| | Prometheus | |
+| | gRPC | |
+| | SQLite | |
 
 ---
 
