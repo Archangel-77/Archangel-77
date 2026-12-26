@@ -33,7 +33,8 @@
   ],
   "knowsAbout": [
     "Python", "asyncio", "FastAPI", "SQLAlchemy", "PostgreSQL", "Redis",
-    "pytest", "Alembic", "Docker", "GitHub Actions", "OpenCV", "PySide6", "PyTorch"
+    "pytest", "Alembic", "Docker", "GitHub Actions", "OpenCV", "PySide6", "PyTorch",
+    "TypeScript", "Prometheus", "gRPC", "SQLite", "Tkinter"
   ],
   "knowsLanguage": [
     { "@type": "Language", "name": "Greek", "alternateName": "el" },
@@ -346,15 +347,15 @@
     </div>
     <div>
       <dt>Paid product</dt>
-      <dd><a href="https://panpanageas.gumroad.com/l/rrstan">sold since 2026 · 26 releases</a></dd>
+      <dd><a href="https://panpanageas.gumroad.com/l/rrstan">sold since 2026 · 28 releases</a></dd>
     </div>
     <div>
       <dt>Design record</dt>
       <dd><a href="https://github.com/Archangel-77/feedstream/tree/main/docs/adr">6 architecture ADRs</a></dd>
     </div>
     <div>
-      <dt>Source</dt>
-      <dd><a href="https://github.com/Archangel-77">github.com/Archangel-77</a></dd>
+      <dt>Live service</dt>
+      <dd><a href="https://feedstream-wnoj.onrender.com/healthz">feedstream · health check</a></dd>
     </div>
   </dl>
 
@@ -362,11 +363,11 @@
     <h2>Profile</h2>
     <p class="lede">
       I'm a Python developer. I work mostly on backend services and automation: FastAPI and SQLAlchemy services,
-      asyncio workers, pytest suites, and the occasional PySide6 desktop app. Hutsix is my own commercial product —
-      I wrote its core and its UI myself and used AI assistance for much of the rest; in Conductor, feedstream and my
-      other repositories I specified the architecture and AI wrote most of the implementation, which I review, test
-      and operate. I'm early in my career and don't claim senior-level experience — everything below is something I
-      can walk through in an interview.
+      asyncio workers, pytest suites, and desktop apps in PySide6 and Tkinter. Hutsix is my own commercial product —
+      I wrote its core and its UI myself and used AI assistance for much of the rest; in Conductor, feedstream, my
+      TypeScript GitHub App and my other repositories I specified the architecture and AI wrote most of the
+      implementation, which I review, test and operate. I'm early in my career and don't claim senior-level
+      experience — everything below is something I can walk through in an interview.
     </p>
   </section>
 
@@ -387,7 +388,7 @@
     <article class="entry">
       <div class="entry-head">
         <div class="entry-title">Hutsix — Founder &amp; Developer</div>
-        <div class="entry-meta">2022 – present · sold commercially since 2026 · 26 releases</div>
+        <div class="entry-meta">2022 – present · sold commercially since 2026 · 28 releases</div>
       </div>
       <p class="entry-sub">Windows desktop automation app written in Python with PySide6. I wrote the core and the UI myself, with AI assistance for much of the remaining code.</p>
       <ul>
@@ -414,8 +415,8 @@
             two workers cannot take the same row.</li>
         <li>Retries default to exponential backoff and exhausted tasks go to a dead-letter queue; recurring tasks, priority
             routes and per-task-type circuit breakers are included.</li>
-        <li>About 11,600 lines of Python with roughly as much test code, plus Prometheus metrics, a React dashboard, and
-            gRPC and HTTP APIs.</li>
+        <li>About 12,000 lines of Python with about the same amount of test code, plus Prometheus metrics, a React
+            dashboard, and gRPC and HTTP APIs.</li>
       </ul>
       <p class="stack"><b>Stack</b> &nbsp;Python 3.11+ · asyncio · PostgreSQL · asyncpg · Pydantic · gRPC · Prometheus · FastAPI + React</p>
     </article>
@@ -423,7 +424,7 @@
     <article class="entry">
       <div class="entry-head">
         <div class="entry-title">feedstream — AIS maritime ingestion and query service</div>
-        <div class="entry-meta">2026 · <a href="https://github.com/Archangel-77/feedstream">source</a></div>
+        <div class="entry-meta">2026 · <a href="https://feedstream-wnoj.onrender.com/healthz">live</a> · <a href="https://github.com/Archangel-77/feedstream">source</a></div>
       </div>
       <p class="entry-sub">Ingests live AIS ship positions over a WebSocket and serves them through FastAPI.</p>
       <ul>
@@ -442,10 +443,18 @@
     <h2>Other Projects</h2>
     <ul class="compact">
       <li><b>task-manager-api</b> — FastAPI service with async SQLAlchemy, JWT authentication, Alembic migrations and
-          <code>owner_id</code> filtering on every task query. The pytest suite covers authentication and CRUD. <i>Python</i></li>
-      <li><b>agent-pr-firewall</b> — GitHub App that verifies webhook signatures, checks pull requests against policies
-          (secret patterns, protected paths, missing issue reference, PR size, draft status) and publishes the result as a
-          check run. <i>TypeScript</i></li>
+          <code>owner_id</code> filtering on every task query; the pytest suite covers authentication and CRUD.</li>
+      <li><b>agent-pr-firewall</b> — TypeScript GitHub App that verifies webhook signatures, checks pull requests against six
+          policies and publishes a check run plus a managed PR comment.</li>
+      <li><b>event-driven-task-engine</b> — thread-based worker engine with priority scheduling, graceful shutdown and pytest tests.</li>
+      <li><b>ollama-vscode-agent</b> — TypeScript VS Code extension for local Ollama models: streaming chat, workspace
+          context, reviewed edits and approved terminal commands.</li>
+      <li><b>AppForge</b> — Windows app builder (private): cloud planner, local GPU model, verify-and-repair loop.</li>
+      <li><b>TradeProof</b> — Kotlin Android app (private) that turns photographed receipts into invoice PDFs.</li>
+      <li><b>Glaucometrics</b> — clinician-in-the-loop glaucoma record keeping and decision support (private).</li>
+      <li><b>Listing Copilot</b> — Next.js real-estate SaaS scaffold (private): AI listing copy, buyer inbox and Stripe billing.</li>
+      <li><b>Promotion</b> — Twitch outreach pipeline (private): collects, qualifies, drafts and records outreach; sends only with approval.</li>
+      <li><b>ReplyKit</b> — Chrome Manifest V3 extension for reusable snippets (private).</li>
     </ul>
   </section>
 
@@ -453,8 +462,8 @@
     <h2>Skills</h2>
     <dl class="skills">
       <div class="skill"><dt>Solid</dt><dd>Python, FastAPI, SQLAlchemy, PostgreSQL, pytest, PySide6, Git</dd></div>
-      <div class="skill"><dt>Working knowledge</dt><dd>asyncio, Alembic, Redis, Docker, GitHub Actions, OpenCV, PyTorch</dd></div>
-      <div class="skill"><dt>Learning</dt><dd>Prometheus, TypeScript</dd></div>
+      <div class="skill"><dt>Working knowledge</dt><dd>asyncio, Alembic, Redis, Docker, GitHub Actions, OpenCV, PyTorch, TypeScript, Prometheus, gRPC, SQLite</dd></div>
+      <div class="skill"><dt>Learning</dt><dd>Kotlin, Next.js</dd></div>
       <div class="skill"><dt>Spoken languages</dt><dd>Greek (native), English (professional)</dd></div>
     </dl>
   </section>
@@ -484,7 +493,7 @@
 
   <footer>
     <span>Panagiotis Panageas · Python Developer</span>
-    <span>Last updated 30 November 2026 · <a href="https://github.com/Archangel-77">github.com/Archangel-77</a></span>
+    <span>Last updated 26 December 2026 · <a href="https://github.com/Archangel-77">github.com/Archangel-77</a></span>
   </footer>
 
 </main>
