@@ -2,18 +2,18 @@
 
 # Panagiotis Panageas
 
-**Python developer — backend and automation.**
+**Python developer — backend, automation and systems.**
 
 [![Email](https://img.shields.io/badge/panpanageas@gmail.com-0B7285?style=flat-square&logo=gmail&logoColor=white)](mailto:panpanageas@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Panagiotis_Panageas-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/panagiotis-panageas-017ba1213)
-[![CV](https://img.shields.io/badge/CV-view_online-2F9E44?style=flat-square&logo=readthedocs&logoColor=white)](https://archangel-77.github.io/Archangel-77/cv/)
+[![CV](https://img.shields.io/badge/CV-view_online-2F9E44?style=flat-square&logo=readthedocs&logoColor=white)](https://archangel-77.github.io/cv/)
 [![PyPI](https://img.shields.io/badge/PyPI-conductor--task--queue-3775A9?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/conductor-task-queue/)
 
 ---
 
 ## About
 
-I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windows automation app; I worked as a back end developer at FlameVerse AI, a career-guidance platform, until November 2026. My work is mostly backend services and automation: FastAPI and SQLAlchemy services, asyncio workers, pytest suites, and desktop apps in PySide6 and Tkinter. On Hutsix I wrote the core and the UI myself and used AI assistance for much of the rest; in Conductor, feedstream, my TypeScript GitHub App and my other repositories I specified the architecture and AI wrote most of the implementation, which I review, test and operate. I'm early in my career and don't claim senior-level experience — everything here is something I can walk through in an interview — and I'm open to freelance and contract work, remote only.
+I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windows automation app; I worked as a back end developer at FlameVerse AI, a career-guidance platform, until November 2026. My work is mostly backend services and automation: FastAPI and SQLAlchemy services, asyncio workers, pytest suites, and desktop apps in PySide6 and Tkinter. I also built Marta Dworak OS, a language-first Linux operating system where a local model turns natural language into atomic, rollback-capable transactions; its transaction layer is a Rust crate and its floor, ISO and USB images are built with shell scripts. On Hutsix I wrote the core and the UI myself and used AI assistance for much of the rest; in Conductor, feedstream, Marta Dworak OS, my TypeScript GitHub App and my other repositories I specified the architecture and AI wrote most of the implementation, which I review, test and operate. I'm early in my career and don't claim senior-level experience — everything here is something I can walk through in an interview — and I'm open to freelance and contract work, remote only.
 
 ---
 
@@ -21,7 +21,7 @@ I'm a Python developer and the Founder & Developer of Hutsix, a commercial Windo
 
 ### Hutsix
 
-A Windows desktop automation app written in Python with PySide6, sold commercially since 2026 and now at 28 releases (latest v5.0.0, December 2026). I wrote its core and its UI myself, with AI assistance for much of the remaining code; profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI image triggers) to recorded keyboard and mouse actions, with cooldowns and a focus guard. The studio site is [gethutsix.com](https://gethutsix.com/); source is private — see the [showcase and MSI downloads](https://github.com/Archangel-77/hutsix-public) or the [storefront](https://panpanageas.gumroad.com/l/rrstan).
+A Windows desktop automation app written in Python with PySide6, sold commercially since 2026 and now at 29 releases (latest v6.0.0, December 2026, on Python 3.14 with an OpenCV 4.12 CUDA runtime). I wrote its core and its UI myself, with AI assistance for much of the remaining code; profiles bind triggers (hotkeys, pixel colour, OpenCV template matching, OCR text, AI image triggers) to recorded keyboard and mouse actions, with cooldowns and a focus guard. The studio site is [gethutsix.com](https://gethutsix.com/); source is private — see the [showcase and MSI downloads](https://github.com/Archangel-77/hutsix-public) or the [storefront](https://panpanageas.gumroad.com/l/rrstan).
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ flowchart LR
 
 ### Conductor
 
-An async task queue for Python that runs on PostgreSQL, MySQL/MariaDB or SQLite instead of Redis or a broker, published on PyPI as [`conductor-task-queue`](https://pypi.org/project/conductor-task-queue/) (v0.4.0). Workers claim a task and mark it processing in the same statement with `FOR UPDATE SKIP LOCKED`, so two workers cannot take the same row. Retries default to exponential backoff, exhausted tasks go to a dead-letter queue, and recurring tasks, priority routes, per-task-type circuit breakers, gRPC and HTTP APIs and a React dashboard are included. About 12,000 lines of Python with about the same amount of test code: [Archangel-77/conductor](https://github.com/Archangel-77/conductor).
+An async task queue for Python that runs on PostgreSQL, MySQL/MariaDB or SQLite instead of Redis or a broker, published on PyPI as [`conductor-task-queue`](https://pypi.org/project/conductor-task-queue/) (v0.4.1). Workers claim a task and mark it processing in the same statement with `FOR UPDATE SKIP LOCKED`, so two workers cannot take the same row. Retries default to exponential backoff, exhausted tasks go to a dead-letter queue, and recurring tasks, workflow DAGs with conditional nodes and immutable versions (v0.4.0), upstream-result payload templates (v0.4.1), priority routes, per-task-type circuit breakers, gRPC and HTTP APIs and a React dashboard are included. About 12,000 lines of Python with about the same amount of test code: [Archangel-77/conductor](https://github.com/Archangel-77/conductor).
 
 ```mermaid
 flowchart LR
@@ -48,6 +48,8 @@ flowchart LR
     F -->|yes, backoff| B
     F -->|no| G[(dead letter)]
 ```
+
+Design note: [Why Conductor claims with `FOR UPDATE SKIP LOCKED`](https://github.com/Archangel-77/conductor/blob/master/docs/why-skip-locked.md).
 
 ### feedstream
 
@@ -76,6 +78,19 @@ flowchart LR
     C -->|pass / warn / block| D[check run + managed PR comment]
 ```
 
+### Marta Dworak OS
+
+A language-first Linux operating system built on a Debian floor that boots into KDE Plasma 6 Wayland and a full-screen GTK4 shell over a local Ollama model; every change goes through a transaction layer. The model produces intent only — a structured proposal — and the Rust `tx` crate resolves it into atomic, reversible transactions with preconditions and an fsync'd JSONL journal; the floor boots with no model present and falls back to the `marta` CLI on tty1 and a passwordless serial console. Shell scripts build the floor image (GRUB for BIOS and UEFI), the installer ISO and the USB image; the installer checks payload checksums before writing and offers LUKS2 root encryption with TPM 2.0 PCR 7 auto-unlock. Images boot under Secure Boot with Debian-signed shim, GRUB and kernel; `check-os.sh` validates the image in QEMU (79 checks under BIOS and UEFI), and GitHub Actions runs `cargo fmt`, clippy and tests, the no-model harness, benchmarks and ARM64/RISC-V builds: [Archangel-77/marta-dworak-os](https://github.com/Archangel-77/marta-dworak-os) (MIT).
+
+```mermaid
+flowchart LR
+    U[intent] --> M[local model: proposal only]
+    M --> T[transaction layer in Rust]
+    T -->|preconditions, atomic diff| J[(journal and disk)]
+    T -.rollback.-> J
+    J --> W[watchdog reconciles]
+```
+
 ---
 
 ## All repositories
@@ -84,8 +99,9 @@ flowchart LR
 
 | Repository | What it is |
 | :--------- | :--------- |
-| [Archangel-77](https://github.com/Archangel-77/Archangel-77) | This profile and the published CV |
+| [Archangel-77](https://github.com/Archangel-77/Archangel-77) | This profile README (the old CV URL redirects to the user site) |
 | [hutsix-public](https://github.com/Archangel-77/hutsix-public) | Hutsix showcase, MSI downloads and release manifest |
+| [marta-dworak-os](https://github.com/Archangel-77/marta-dworak-os) | Language-first Linux operating system: Rust transaction layer, Debian floor, Plasma 6 Wayland and GTK4 shell, ISO/USB installers (MIT) |
 | [conductor](https://github.com/Archangel-77/conductor) | Async task queue on PostgreSQL, MySQL/MariaDB or SQLite; on PyPI |
 | [feedstream](https://github.com/Archangel-77/feedstream) | Live AIS ingestion and query service with Postgres, Redis, Prometheus and Grafana |
 | [agent-pr-firewall](https://github.com/Archangel-77/agent-pr-firewall) | GitHub App that verifies webhook signatures, checks pull requests against policies and publishes a check run (TypeScript) |
@@ -98,6 +114,7 @@ flowchart LR
 | [appforge-releases](https://github.com/Archangel-77/appforge-releases) | AppForge installer and release manifest, no source |
 | [project_x_public](https://github.com/Archangel-77/project_x_public) | README for the private pipeline platform, no source |
 | [tradeproof-legal](https://github.com/Archangel-77/tradeproof-legal) | Privacy policy for the TradeProof Android app |
+| [Archangel-77.github.io](https://github.com/Archangel-77/Archangel-77.github.io) | GitHub Pages user-site root: hosts the CV, robots.txt, sitemap and IndexNow key |
 
 ### Private
 
@@ -128,6 +145,9 @@ flowchart LR
 | PySide6 | OpenCV | |
 | Git | PyTorch | |
 | | TypeScript | |
+| | Rust | |
+| | Shell | |
+| | Linux | |
 | | Prometheus | |
 | | gRPC | |
 | | SQLite | |
@@ -150,4 +170,4 @@ flowchart LR
 
 **Open to freelance and contract roles — remote only.**
 
-[panpanageas@gmail.com](mailto:panpanageas@gmail.com) · [LinkedIn](https://www.linkedin.com/in/panagiotis-panageas-017ba1213) · [CV](https://archangel-77.github.io/Archangel-77/cv/) · [gethutsix.com](https://gethutsix.com/)
+[panpanageas@gmail.com](mailto:panpanageas@gmail.com) · [LinkedIn](https://www.linkedin.com/in/panagiotis-panageas-017ba1213) · [CV](https://archangel-77.github.io/cv/) · [gethutsix.com](https://gethutsix.com/)
